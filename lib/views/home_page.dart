@@ -37,8 +37,8 @@ class HomePage extends StatelessWidget {
                       backgroundColor: Colors.red,
                       child: Text(
                         '$count',
-                        style: const TextStyle(
-                            fontSize: 10, color: Colors.white),
+                        style:
+                            const TextStyle(fontSize: 10, color: Colors.white),
                       ),
                     ),
                   ),
@@ -66,19 +66,21 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ),
-
           Expanded(
             child: Obx(() {
               if (productCtrl.isLoading.value) {
                 return const Center(child: CircularProgressIndicator());
               }
+
               if (productCtrl.errorMessage.isNotEmpty) {
                 return Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(productCtrl.errorMessage.value,
-                          textAlign: TextAlign.center),
+                      Text(
+                        productCtrl.errorMessage.value,
+                        textAlign: TextAlign.center,
+                      ),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: productCtrl.fetchProducts,
@@ -88,25 +90,26 @@ class HomePage extends StatelessWidget {
                   ),
                 );
               }
+
               if (productCtrl.filteredProducts.isEmpty) {
-                return const Center(child: Text('Produk tidak ditemukan'));
+                return const Center(
+                  child: Text('Produk tidak ditemukan'),
+                );
               }
-              return GridView.builder(
+
+              return ListView.builder(
                 padding: const EdgeInsets.all(8),
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.72,
-                  crossAxisSpacing: 8,
-                  mainAxisSpacing: 8,
-                ),
                 itemCount: productCtrl.filteredProducts.length,
                 itemBuilder: (_, index) {
                   final product = productCtrl.filteredProducts[index];
-                  return ProductCard(
-                    product: product,
-                    onTap: () =>
-                        Get.toNamed(AppRoutes.detail, arguments: product),
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: ProductCard(
+                      product: product,
+                      onTap: () =>
+                          Get.toNamed(AppRoutes.detail, arguments: product),
+                    ),
                   );
                 },
               );
