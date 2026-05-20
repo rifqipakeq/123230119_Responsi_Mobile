@@ -38,7 +38,7 @@ class AuthService {
 
     accounts[userId] = _hashPassword(password);
     await _saveAccounts(accounts);
-    return null; // success
+    return null; 
   }
 
   static Future<String?> login(String username, String password) async {
@@ -51,12 +51,12 @@ class AuthService {
     if (!accounts.containsKey(userId)) return 'Akun tidak ditemukan';
     if (accounts[userId] != _hashPassword(password)) return 'Password salah';
 
-    // Save session
+    // session
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyCurrentUserId, userId);
     await prefs.setString(_keyCurrentUsername, username.trim());
     await prefs.setBool(_keyIsLoggedIn, true);
-    return null; // success
+    return null; 
   }
 
   static Future<void> logout() async {

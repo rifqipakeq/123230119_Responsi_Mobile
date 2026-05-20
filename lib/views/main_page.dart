@@ -31,15 +31,17 @@ class _MainPageState extends State<MainPage> {
           items: [
             const BottomNavigationBarItem(
               icon: Icon(Icons.home),
-              label: 'Home',
+              label: 'Beranda',
             ),
-            BottomNavigationBarItem(
-              icon: Badge(
-                isLabelVisible: count > 0,
-                label: Text('$count'),
-                child: const Icon(Icons.shopping_cart),
-              ),
-              label: 'Keranjang',
+            // BottomNavigationBarItem(
+            //   icon: count > 0
+            //       ? Badge(label: Text('$count'), child: const Icon(Icons.favorite))
+            //       : const Icon(Icons.bookmark_outline),
+            //   label: 'Favorite',
+            // ),
+            const BottomNavigationBarItem(
+              icon: Icon(Icons.favorite),
+              label: 'Favorite',
             ),
             const BottomNavigationBarItem(
               icon: Icon(Icons.person),

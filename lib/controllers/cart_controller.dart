@@ -32,11 +32,11 @@ class CartController extends GetxController {
       productId: product.id,
       productTitle: product.title,
       productThumbnail: product.thumbnail,
-      price: product.price,
+      price: product.rating,
       quantity: quantity,
       userId: _userId,
-      category: product.category,
-      brand: product.brand,
+      category: product.subtype,
+      brand: product.status,
     );
 
     await CartService.addToCart(item);

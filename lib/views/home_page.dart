@@ -24,7 +24,7 @@ class HomePage extends StatelessWidget {
             child: TextField(
               onChanged: productCtrl.search,
               decoration: InputDecoration(
-                hintText: 'Cari produk...',
+                hintText: 'Cari anime...',
                 prefixIcon: const Icon(Icons.search),
                 border: const OutlineInputBorder(),
                 suffixIcon: Obx(() => productCtrl.searchQuery.isNotEmpty
@@ -47,10 +47,8 @@ class HomePage extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        productCtrl.errorMessage.value,
-                        textAlign: TextAlign.center,
-                      ),
+                      Text(productCtrl.errorMessage.value,
+                          textAlign: TextAlign.center),
                       const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: productCtrl.fetchProducts,
@@ -62,24 +60,24 @@ class HomePage extends StatelessWidget {
               }
 
               if (productCtrl.filteredProducts.isEmpty) {
-                return const Center(
-                  child: Text('Produk tidak ditemukan'),
-                );
+                return const Center(child: Text('Anime tidak ditemukan'));
               }
 
-              return ListView.builder(
+              return GridView.builder(
                 padding: const EdgeInsets.all(8),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.65,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                ),
                 itemCount: productCtrl.filteredProducts.length,
                 itemBuilder: (_, index) {
                   final product = productCtrl.filteredProducts[index];
-
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: ProductCard(
-                      product: product,
-                      onTap: () =>
-                          Get.toNamed(AppRoutes.detail, arguments: product),
-                    ),
+                  return ProductCard(
+                    product: product,
+                    onTap: () =>
+                        Get.toNamed(AppRoutes.detail, arguments: product),
                   );
                 },
               );

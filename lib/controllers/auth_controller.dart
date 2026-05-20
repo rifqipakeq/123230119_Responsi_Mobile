@@ -43,7 +43,6 @@ class AuthController extends GetxController {
         errorMessage.value = err;
         return;
       }
-      // Auto-login after register
       await _doLogin(usernameInput, password);
     } finally {
       isLoading.value = false;
@@ -69,13 +68,11 @@ class AuthController extends GetxController {
     username.value = usernameInput.trim();
     userId.value = AuthService.toUserId(usernameInput);
     _initCart();
-    await NotificationService.onLogin(username.value);
     Get.offAllNamed(AppRoutes.home);
   }
 
   Future<void> logout() async {
     await AuthService.logout();
-    await NotificationService.onLogout();
     Get.find<CartController>().clear();
     username.value = '';
     userId.value = '';

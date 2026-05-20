@@ -11,9 +11,7 @@ class DetailController extends GetxController {
   }
 
   void increment() {
-    if (quantity.value < product.stock) {
-      quantity.value++;
-    }
+    quantity.value++;
   }
 
   void decrement() {

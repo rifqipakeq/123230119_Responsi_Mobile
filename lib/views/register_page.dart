@@ -44,15 +44,6 @@ class _RegisterPageState extends State<RegisterPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(Icons.person_add, size: 56, color: Colors.indigo),
-              const SizedBox(height: 8),
-              const Text(
-                'Buat Akun Baru',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 28),
-
               TextField(
                 controller: _usernameCtrl,
                 decoration: const InputDecoration(
@@ -95,22 +86,20 @@ class _RegisterPageState extends State<RegisterPage> {
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
 
               Obx(() {
                 final msg = _authCtrl.errorMessage.value;
                 if (msg.isEmpty) return const SizedBox.shrink();
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.only(bottom: 8),
                   child: Text(msg,
-                      style:
-                          const TextStyle(color: Colors.red, fontSize: 13)),
+                      style: const TextStyle(color: Colors.red, fontSize: 13)),
                 );
               }),
 
               Obx(() => ElevatedButton(
-                    onPressed:
-                        _authCtrl.isLoading.value ? null : _submit,
+                    onPressed: _authCtrl.isLoading.value ? null : _submit,
                     child: _authCtrl.isLoading.value
                         ? const SizedBox(
                             height: 18,
@@ -119,7 +108,6 @@ class _RegisterPageState extends State<RegisterPage> {
                         : const Text('Daftar'),
                   )),
 
-              const SizedBox(height: 12),
               TextButton(
                 onPressed: () => Get.back(),
                 child: const Text('Sudah punya akun? Login'),

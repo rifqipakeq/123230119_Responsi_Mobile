@@ -18,103 +18,30 @@ class ProfilePage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Obx(() {
-                final name = authCtrl.username.value;
-                final initial =
-                    name.isNotEmpty ? name[0].toUpperCase() : 'U';
-                return Column(
-                  children: [
-                    CircleAvatar(
-                      radius: 40,
-                      backgroundColor: Colors.indigo,
-                      child: Text(initial,
-                          style: const TextStyle(
-                              fontSize: 32, color: Colors.white)),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(name,
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold)),
-                    Text(
-                      'ID: ${authCtrl.userId.value}',
-                      style: const TextStyle(
-                          fontSize: 12, color: Colors.grey),
-                    ),
-                  ],
-                );
-              }),
-            ),
-            const SizedBox(height: 24),
+            Obx(() => ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: CircleAvatar(
+                    child: Text(authCtrl.username.value.isNotEmpty
+                        ? authCtrl.username.value[0].toUpperCase()
+                        : 'U'),
+                  ),
+                  title: Text(authCtrl.username.value),
+                )),
             const Divider(),
-            const SizedBox(height: 12),
-
-            // Statistik keranjang
-            Obx(() {
-              final count = cartCtrl.itemCount;
-              return Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 14),
-                decoration: BoxDecoration(
-                  color: Colors.indigo.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.indigo.shade100),
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: Colors.indigo,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(Icons.shopping_cart,
-                          color: Colors.white, size: 20),
-                    ),
-                    const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Total Barang di Keranjang',
-                            style: TextStyle(
-                                fontSize: 12, color: Colors.grey)),
-                        Text(
-                          '$count item',
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.indigo,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              );
-            }),
-
-            const SizedBox(height: 16),
-            const Text('Tentang',
-                style:
-                    TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            Obx(() => ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.favorite),
+                  title: const Text('Favorite'),
+                  trailing: Text('${cartCtrl.itemCount} anime'),
+                )),
+            const Divider(),
             const SizedBox(height: 8),
-            const Text(
-              'Aplikasi online shop sederhana. Data keranjang disimpan '
-              'secara lokal menggunakan Hive dan dipisahkan per akun.',
-            ),
             const Spacer(),
-
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
+              child: ElevatedButton(
                 onPressed: () => _confirmLogout(authCtrl),
-                icon: const Icon(Icons.logout),
-                label: const Text('Logout'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  foregroundColor: Colors.white,
-                ),
+                child: const Text('Logout'),
               ),
             ),
           ],

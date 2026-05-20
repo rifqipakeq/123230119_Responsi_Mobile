@@ -13,32 +13,21 @@ class DetailPage extends StatefulWidget {
 
 class _DetailPageState extends State<DetailPage> {
   late final Product _product;
-  late final DetailController _detailCtrl;
   late final CartController _cartCtrl;
 
   @override
   void initState() {
     super.initState();
     _product = Get.arguments as Product;
-    _detailCtrl = Get.find<DetailController>()..initProduct(_product);
+    Get.find<DetailController>().initProduct(_product);
     _cartCtrl = Get.find<CartController>();
   }
 
-  void _increment() {
-    _detailCtrl.increment();
-    setState(() {});
-  }
-
-  void _decrement() {
-    _detailCtrl.decrement();
-    setState(() {});
-  }
-
-  void _addToCart() {
-    _cartCtrl.addToCart(_product, _detailCtrl.quantity.value);
+  void _addToWatchlist() {
+    _cartCtrl.addToCart(_product, 1);
     Get.snackbar(
       'Berhasil',
-      '${_product.title} ditambahkan ke keranjang',
+      '${_product.title} ditambahkan ke Favorite',
       snackPosition: SnackPosition.BOTTOM,
       duration: const Duration(seconds: 2),
     );
@@ -46,45 +35,43 @@ class _DetailPageState extends State<DetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    final qty = _detailCtrl.quantity.value;
-
     return Scaffold(
-      appBar: AppBar(title: Text(_product.title)),
+      appBar: AppBar(
+        title: Text(_product.title),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image
+            // Poster
             Center(
-              child: Image.network(
-                _product.thumbnail,
-                height: 220,
-                fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) =>
-                    const Icon(Icons.broken_image, size: 80),
-                loadingBuilder: (_, child, progress) => progress == null
-                    ? child
-                    : const SizedBox(
-                        height: 220,
-                        child: Center(child: CircularProgressIndicator())),
-              ),
+              child: _product.thumbnail.isNotEmpty
+                  ? Image.network(
+                      _product.thumbnail,
+                      height: 200,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) =>
+                          const Icon(Icons.broken_image, size: 80),
+                      loadingBuilder: (_, child, progress) =>
+                          progress == null
+                              ? child
+                              : const SizedBox(
+                                  height: 200,
+                                  child: Center(
+                                      child: CircularProgressIndicator())),
+                    )
+                  : const Icon(Icons.movie, size: 80),
             ),
             const SizedBox(height: 16),
 
-            Text(_product.title,
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-
+            // Title
             Text(
-              '\$${_product.price.toStringAsFixed(2)}',
+              _product.title,
               style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.indigo),
+                  fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
 
             // Info table
             Table(
@@ -93,65 +80,47 @@ class _DetailPageState extends State<DetailPage> {
                 1: FlexColumnWidth(),
               },
               children: [
-                _row('Brand', _product.brand),
-                _row('Kategori', _product.category),
-                _row('Stok', '${_product.stock} pcs'),
-                _row('Rating', '⭐ ${_product.rating.toStringAsFixed(1)}'),
-                _row('Diskon',
-                    '${_product.discountPercentage.toStringAsFixed(1)}%'),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            const Text('Deskripsi',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 4),
-            Text(_product.description),
-            const SizedBox(height: 24),
-
-            const Text('Jumlah', style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                IconButton(
-                  onPressed: qty > 1 ? _decrement : null,
-                  icon: const Icon(Icons.remove_circle_outline),
-                ),
-                Text('$qty',
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.bold)),
-                IconButton(
-                  onPressed: qty < _product.stock ? _increment : null,
-                  icon: const Icon(Icons.add_circle_outline),
-                ),
-                Text('(Maks. ${_product.stock})',
-                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                // _row('Tipe', _product.subtype),
+                _row('Rating', '${_product.rating.toStringAsFixed(1)} / 100'),
+                _row('Episode', '${_product.episodeCount} eps'),
+                // _row('Durasi', '${_product.episodeLength} menit/ep'),
+                // _row('Status',
+                    // _product.status == 'finished' ? 'Selesai' : 'Sedang Tayang'),
+                _row('Rating Usia',
+                    _product.ageRating.isNotEmpty ? _product.ageRating : '-'),
+                // _row('Mulai', _product.startDate),
+                // _row('Selesai',
+                    // _product.endDate.isNotEmpty ? _product.endDate : '-'),
+                // _row('Popularitas', '#${_product.popularityRank}'),
+                // _row('Pengguna', _formatCount(_product.userCount)),
               ],
             ),
             const SizedBox(height: 16),
 
+            // Synopsis
+            const Text('Sinopsis',
+                style: TextStyle(
+                    fontSize: 14, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            Text(
+              _product.description.isNotEmpty
+                  ? _product.description
+                  : 'Tidak ada sinopsis.',
+              style: const TextStyle(fontSize: 13, height: 1.5),
+            ),
+            const SizedBox(height: 20),
+
+            // Button
             SizedBox(
               width: double.infinity,
               child: Obx(() {
-                final isInCart = _cartCtrl.cartItems
+                final inWatchlist = _cartCtrl.cartItems
                     .any((item) => item.productId == _product.id);
-                return ElevatedButton.icon(
-                  onPressed: isInCart ? null : _addToCart,
-                  icon: Icon(
-                    isInCart
-                        ? Icons.check_circle
-                        : Icons.shopping_cart,
-                  ),
-                  label: Text(
-                    isInCart ? 'Sudah di Keranjang' : 'Tambah ke Keranjang',
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        isInCart ? Colors.grey.shade400 : Colors.indigo,
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor: Colors.grey.shade400,
-                    disabledForegroundColor: Colors.white,
-                  ),
+                return ElevatedButton(
+                  onPressed: inWatchlist ? null : _addToWatchlist,
+                  child: Text(inWatchlist
+                      ? 'Sudah di Favorite'
+                      : 'Tambah ke Favorite'),
                 );
               }),
             ),
@@ -161,15 +130,23 @@ class _DetailPageState extends State<DetailPage> {
     );
   }
 
-  TableRow _row(String label, String value) => TableRow(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Text('$label : ',
-              style: const TextStyle(fontWeight: FontWeight.w600)),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Text(value),
-        ),
-      ]);
+  TableRow _row(String label, String value) => TableRow(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text('$label : ',
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text(value),
+          ),
+        ],
+      );
+
+  String _formatCount(int count) {
+    if (count >= 1000000) return '${(count / 1000000).toStringAsFixed(1)}M';
+    if (count >= 1000) return '${(count / 1000).toStringAsFixed(1)}K';
+    return count.toString();
+  }
 }

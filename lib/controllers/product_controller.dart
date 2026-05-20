@@ -25,8 +25,8 @@ class ProductController extends GetxController {
       filteredProducts.assignAll(
         products.where((p) =>
             p.title.toLowerCase().contains(query.toLowerCase()) ||
-            p.category.toLowerCase().contains(query.toLowerCase()) ||
-            p.brand.toLowerCase().contains(query.toLowerCase())),
+            p.subtype.toLowerCase().contains(query.toLowerCase()) ||
+            p.status.toLowerCase().contains(query.toLowerCase())),
       );
     }
   }
@@ -35,11 +35,11 @@ class ProductController extends GetxController {
     isLoading.value = true;
     errorMessage.value = '';
     try {
-      final result = await _service.getProducts(limit: 100);
+      final result = await _service.getProducts(limit: 20);
       products.assignAll(result);
       filteredProducts.assignAll(result);
     } catch (e) {
-      errorMessage.value = 'Gagal memuat produk.';
+      errorMessage.value = 'Gagal memuat anime';
     } finally {
       isLoading.value = false;
     }
@@ -47,9 +47,27 @@ class ProductController extends GetxController {
 
   void search(String query) {
     searchQuery.value = query;
+    if (query.isNotEmpty) {
+      _searchFromApi(query);
+    } else {
+      filteredProducts.assignAll(products);
+    }
+  }
+
+  Future<void> _searchFromApi(String query) async {
+    isLoading.value = true;
+    try {
+      final result = await _service.searchProducts(query);
+      filteredProducts.assignAll(result);
+    } catch (_) {
+      _filterProducts(query);
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   void clearSearch() {
     searchQuery.value = '';
+    filteredProducts.assignAll(products);
   }
 }

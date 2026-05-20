@@ -34,13 +34,6 @@ class NotificationService {
     );
   }
 
-
-  static Future<void> onLogin(String username) =>
-      show('Login Berhasil', 'Selamat datang, $username!');
-
-  static Future<void> onLogout() =>
-      show('Logout', 'Anda telah keluar dari akun.');
-
   static Future<void> onAddToCart(String productName, int qty) =>
       show('Ditambahkan ke Keranjang', '$productName (x$qty)');
 }

@@ -1,5 +1,5 @@
 name: latihan_responsi
-description: "Online Shop App - Flutter Practical Exam"
+description: "responsi"
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,19 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  # State Management
   get: ^4.6.6
-
-  # HTTP
   http: ^1.2.2
-
-  # Local Storage
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   shared_preferences: ^2.3.2
-
-  # Notifications
   flutter_local_notifications: ^18.0.1
 
 dev_dependencies:
