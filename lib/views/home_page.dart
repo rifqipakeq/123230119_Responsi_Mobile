@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controllers/auth_controller.dart';
-import '../controllers/cart_controller.dart';
 import '../controllers/product_controller.dart';
 import '../routes/app_routes.dart';
 import '../widgets/product_card.dart';
@@ -13,39 +12,10 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final authCtrl = Get.find<AuthController>();
     final productCtrl = Get.find<ProductController>();
-    final cartCtrl = Get.find<CartController>();
 
     return Scaffold(
       appBar: AppBar(
         title: Obx(() => Text('Halo, ${authCtrl.username.value}')),
-        actions: [
-          Obx(() {
-            final count = cartCtrl.itemCount;
-            return Stack(
-              alignment: Alignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.shopping_cart),
-                  onPressed: () => Get.toNamed(AppRoutes.cart),
-                ),
-                if (count > 0)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: CircleAvatar(
-                      radius: 8,
-                      backgroundColor: Colors.red,
-                      child: Text(
-                        '$count',
-                        style:
-                            const TextStyle(fontSize: 10, color: Colors.white),
-                      ),
-                    ),
-                  ),
-              ],
-            );
-          }),
-        ],
       ),
       body: Column(
         children: [

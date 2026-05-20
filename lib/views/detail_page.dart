@@ -132,11 +132,28 @@ class _DetailPageState extends State<DetailPage> {
 
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _addToCart,
-                icon: const Icon(Icons.shopping_cart),
-                label: const Text('Tambah ke Keranjang'),
-              ),
+              child: Obx(() {
+                final isInCart = _cartCtrl.cartItems
+                    .any((item) => item.productId == _product.id);
+                return ElevatedButton.icon(
+                  onPressed: isInCart ? null : _addToCart,
+                  icon: Icon(
+                    isInCart
+                        ? Icons.check_circle
+                        : Icons.shopping_cart,
+                  ),
+                  label: Text(
+                    isInCart ? 'Sudah di Keranjang' : 'Tambah ke Keranjang',
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        isInCart ? Colors.grey.shade400 : Colors.indigo,
+                    foregroundColor: Colors.white,
+                    disabledBackgroundColor: Colors.grey.shade400,
+                    disabledForegroundColor: Colors.white,
+                  ),
+                );
+              }),
             ),
           ],
         ),
